@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "version": "2026-12-14",
+  "updated": "2026-12-14",
+  "catatan": "Versi awal. Dasar: PMK 81/2024 (jatuh tempo setor & lapor), PER-11/PJ/2025 (unggah faktur pajak paling lambat tgl 20), SKB 3 Menteri (libur 2027).",
+  "profil": [
+    ["op", "Orang pribadi (SPT Tahunan)"],
+    ["usaha", "Pengusaha / UMKM"],
+    ["pemotong", "Pemotong PPh (gaji, jasa)"],
+    ["pkp", "PKP (PPN & faktur pajak)"],
+    ["badan", "Badan"]
+  ],
+  "rules": [
+    {"id": "pph-setor", "aksi": "setor", "judul": "Setor PPh Masa", "detail": "PPh 21, 22, 23, 26, 25 dan PPh final Pasal 4(2) termasuk UMKM 0,5%. Bayar lewat kode billing Coretax.", "dasar": "PMK 81/2024 Pasal 94", "profil": ["pemotong", "usaha", "badan"], "freq": "monthly", "day": 15},
+    {"id": "pph-lapor", "aksi": "lapor", "judul": "Lapor SPT Masa PPh", "detail": "SPT Masa PPh 21/26, PPh Unifikasi (22, 23, 4(2)) dan PPh 25 lewat Coretax.", "dasar": "PMK 81/2024", "profil": ["pemotong", "usaha", "badan"], "freq": "monthly", "day": 20},
+    {"id": "faktur-upload", "aksi": "faktur", "judul": "Unggah faktur pajak keluaran", "detail": "Faktur pajak harus diunggah dan disetujui DJP paling lambat tanggal 20 bulan berikutnya setelah tanggal pembuatan.", "dasar": "PER-11/PJ/2025 Pasal 44(1)", "profil": ["pkp"], "freq": "monthly", "day": 20},
+    {"id": "ppn", "aksi": "lapor", "judul": "Setor & lapor SPT Masa PPN", "detail": "PPN/PPnBM disetor sebelum SPT Masa PPN dilaporkan. Keduanya paling lambat akhir bulan berikutnya.", "dasar": "PMK 81/2024", "profil": ["pkp"], "freq": "monthly", "day": "eom"},
+    {"id": "spt-op", "aksi": "tahunan", "judul": "Lapor SPT Tahunan PPh Orang Pribadi", "detail": "Lunasi PPh Pasal 29 (kurang bayar) sebelum lapor. Batas lapor: akhir bulan ketiga setelah tahun pajak berakhir.", "dasar": "UU KUP, PMK 81/2024", "profil": ["op", "usaha"], "freq": "yearly", "month": 3, "day": "eom"},
+    {"id": "spt-badan", "aksi": "tahunan", "judul": "Lapor SPT Tahunan PPh Badan", "detail": "Lunasi PPh Pasal 29 sebelum lapor. Batas lapor: akhir bulan keempat setelah tahun pajak berakhir.", "dasar": "UU KUP, PMK 81/2024", "profil": ["badan"], "freq": "yearly", "month": 4, "day": "eom"}
+  ],
+  "overrides": [
+    {"rule": "spt-op", "key": "2025", "date": "2026-04-30", "note": "Bebas sanksi bila lapor sampai 30 Apr 2026 (batas normal 31 Mar).", "ref": "KEP-55/PJ/2026"},
+    {"rule": "spt-badan", "key": "2025", "date": "2026-05-31", "note": "Diperpanjang 1 bulan.", "ref": "KEP-71/PJ/2026"}
+  ],
+  "holidays": [
+    "2026-12-25",
+    "2027-01-01", "2027-01-05", "2027-02-05", "2027-02-06", "2027-03-08", "2027-03-09", "2027-03-10", "2027-03-11", "2027-03-12", "2027-03-15", "2027-03-25", "2027-03-26", "2027-03-28",
+    "2027-05-01", "2027-05-06", "2027-05-17", "2027-05-18", "2027-05-19", "2027-05-20", "2027-06-01", "2027-06-06", "2027-08-15", "2027-08-17", "2027-12-24", "2027-12-25", "2027-12-26"
+  ]
+}
